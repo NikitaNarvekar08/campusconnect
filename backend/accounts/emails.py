@@ -17,6 +17,12 @@ def read_verification_token(token):
 def send_verification_email(user):
     token = make_verification_token(user)
     link = f"{settings.FRONTEND_URL}/verify-email/{token}"
+
+    if settings.DEBUG:
+        # development convenience: the console email backend wraps long lines,
+        # so also print the clean link (never runs in tests or production)
+        print(f"\n[dev] Verification link for {user.email}:\n{link}\n")
+
     send_mail(
         subject="Verify your CampusConnect email",
         message=(
