@@ -1,10 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Bell, ChevronDown, Heart, MapPin, Recycle, Search } from "lucide-react";
+import { Bell, ChevronDown, Heart, MapPin, Plus, Recycle, Search } from "lucide-react";
+
+import { useAuth } from "../hooks/useAuth";
+import UserMenu from "./UserMenu";
 
 export default function Navbar() {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
+  const { user, loading } = useAuth();
 
   function handleSearch(event) {
     event.preventDefault();
@@ -26,7 +30,7 @@ export default function Navbar() {
           <span className="campus-pill__label">Campus</span>
           <span className="campus-pill__value">
             <MapPin size={16} />
-            All campuses
+            {user?.campus?.name ?? "All campuses"}
             <ChevronDown size={16} />
           </span>
         </div>
@@ -49,12 +53,24 @@ export default function Navbar() {
           <Link to="/requests" className="icon-btn" aria-label="Notifications">
             <Bell size={21} />
           </Link>
-          <Link to="/login" className="btn btn--ghost btn--sm">
-            Log in
-          </Link>
-          <Link to="/register" className="btn btn--primary btn--sm">
-            Register
-          </Link>
+
+          {loading ? null : user ? (
+            <>
+              <Link to="/sell" className="btn btn--accent btn--sm">
+                <Plus size={16} /> Sell
+              </Link>
+              <UserMenu />
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="btn btn--ghost btn--sm">
+                Log in
+              </Link>
+              <Link to="/register" className="btn btn--primary btn--sm">
+                Register
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>
