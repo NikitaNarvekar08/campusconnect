@@ -4,8 +4,8 @@ import GuestRoute from "./components/GuestRoute";
 import ProtectedRoute from "./components/ProtectedRoute";
 import MainLayout from "./layouts/MainLayout";
 import ComingSoonPage from "./pages/ComingSoonPage";
-import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
+import MarketplacePage from "./pages/MarketplacePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import RegisterPage from "./pages/RegisterPage";
 import VerifyEmailPage from "./pages/VerifyEmailPage";
@@ -14,7 +14,8 @@ export default function App() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route index element={<HomePage />} />
+        <Route index element={<MarketplacePage />} />
+        <Route path="listings/:id" element={<ComingSoonPage title="Listing details" />} />
 
         <Route element={<GuestRoute />}>
           <Route path="login" element={<LoginPage />} />
