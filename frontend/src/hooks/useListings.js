@@ -4,7 +4,7 @@ import api from "../services/api";
 
 // Loads one page of listings for a query string like "category=books&page=2".
 // A newer query cancels the older request, so a slow answer can never overwrite a fresh one.
-export function useListings(queryString) {
+export function useListings(queryString, endpoint = "/listings/") {
   const [state, setState] = useState({ data: null, loading: true, error: "" });
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -13,7 +13,7 @@ export function useListings(queryString) {
     setState((previous) => ({ ...previous, loading: true, error: "" }));
 
     api
-      .get(`/listings/?${queryString}`, { signal: controller.signal })
+      .get(`${endpoint}?${queryString}`, { signal: controller.signal })
       .then(({ data }) => setState({ data, loading: false, error: "" }))
       .catch((error) => {
         if (error.code === "ERR_CANCELED" || error.name === "CanceledError") return;
@@ -25,7 +25,7 @@ export function useListings(queryString) {
       });
 
     return () => controller.abort();
-  }, [queryString, reloadKey]);
+  }, [queryString, endpoint, reloadKey]);
 
   const setData = useCallback((updater) => {
     setState((previous) => ({ ...previous, data: updater(previous.data) }));

@@ -1,0 +1,200 @@
+/* ---------- Sell and edit form ---------- */
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.page-header .page-title {
+  margin-top: 0;
+}
+
+.sell-grid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sell-grid h2 {
+  font-size: 1.1rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+select.field__input {
+  cursor: pointer;
+}
+
+.photo-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.photo-picker__frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--line);
+  background: var(--soft);
+}
+
+.photo-picker__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-picker__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px;
+  text-align: center;
+  color: var(--navy-700);
+  font-size: 0.9rem;
+}
+
+.photo-picker .row {
+  margin-top: 0;
+}
+
+/* ---------- My listings ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab:hover {
+  border-color: var(--navy-700);
+}
+
+.tab--active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+}
+
+.my-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.my-list.is-loading {
+  opacity: 0.55;
+}
+
+.my-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.my-row__thumb {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--soft);
+  color: var(--navy-700);
+}
+
+.my-row__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.my-row__main {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.my-row__title {
+  font-weight: 600;
+}
+
+.my-row__title:hover {
+  color: var(--teal-600);
+}
+
+.my-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.my-row__confirm,
+.my-row__error {
+  flex-basis: 100%;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status--available {
+  background: var(--teal-100);
+  color: #0a6b61;
+}
+
+.status--sold {
+  background: #fde4e4;
+  color: #9b2c2c;
+}
+
+.status--unavailable {
+  background: var(--soft);
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .sell-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
