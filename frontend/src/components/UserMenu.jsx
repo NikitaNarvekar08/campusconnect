@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Heart, Inbox, LayoutDashboard, LogOut, User } from "lucide-react";
+import { Heart, Inbox, LayoutDashboard, LogOut, Package, User } from "lucide-react";
 
 import { useAuth } from "../hooks/useAuth";
 
@@ -48,6 +48,9 @@ export default function UserMenu() {
           </div>
           <Link to="/dashboard" className="menu__item" onClick={close}>
             <LayoutDashboard size={18} /> Dashboard
+          </Link>
+          <Link to="/my-listings" className="menu__item" onClick={close}>
+            <Package size={18} /> My listings
           </Link>
           <Link to="/wishlist" className="menu__item" onClick={close}>
             <Heart size={18} /> Wishlist
